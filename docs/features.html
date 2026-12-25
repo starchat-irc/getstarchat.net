@@ -249,7 +249,10 @@
 <pre><code class="language-yaml">webpush:
     enabled: true
     subscriber: &quot;https://example.org/&quot;
+    tags:
+        send-replies: true
 </code></pre>
+<p><code>send-replies</code> also pushes reactions and replies without a mention. It needs an Ergo newer than 2.19.1.</p>
 <ol>
 <li>The app sends its FCM token to <a href="api.html#push"><code>POST chat/push-devices</code></a>.</li>
 <li>The network answers with an endpoint URL that is hard to guess, for example <code>https://example.org/push/&lt;random&gt;</code>.</li>
