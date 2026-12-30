@@ -64,8 +64,8 @@
 <h2 id="how-it-is-built">How it is built</h2>
 <p><code>src/core/</code> is the IRC core without UI: parser, CAP and SASL, WebSocket transport, mIRC formatting, slash commands, server list, discovery and the state of messages, nick lists and topics. The state goes through a small store adapter, so another UI can plug in its own store.</p>
 <p><code>src/ui/</code> is the interface, built with Alpine.js and Bootstrap 5. Templates are in <code>src/ui/templates/</code>, texts in <code>src/i18n/</code>. <a href="options.html"><code>mountChat()</code></a> renders it into an element.</p>
-<p>Both are exported from the package, so the core can be used on its own:</p>
-<pre><code class="language-js">import { connectWebSocket, parseIrcLine, saslPlain } from &#39;starchat&#39;;
+<p>Both are exported from the package. <code>starchat/core</code> is only the core, without the interface and its dependencies:</p>
+<pre><code class="language-js">import { connectWebSocket, parseIrcLine, saslPlain } from &#39;starchat/core&#39;;
 </code></pre>
 <p><code>desktop/</code> and <code>mobile/</code> are the <a href="desktop.html">desktop</a> and <a href="mobile.html">Android</a> apps around the same chat.</p>
 <p>StarChat is licensed under the <a href="https://github.com/starchat-irc/starchat/blob/main/LICENSE">MIT License</a>.</p>

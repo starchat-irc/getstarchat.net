@@ -182,7 +182,7 @@ storePassword=...
 keyAlias=upload
 keyPassword=...
 </code></pre>
-<p>and run <code>npm run aab</code>.</p>
+<p>and run <code>npm run aab</code>. To keep the key elsewhere, for example one per edition, set <code>STARCHAT_KEYSTORE_PROPERTIES</code> to the path of that file.</p>
 <p>On a tag <code>v*</code>, <code>android.yml</code> builds the bundle and attaches it to the release as <code>starchat-android-&lt;version&gt;-play.aab</code>, for upload in the Play Console. The upload key lives in the GitHub environment <code>play</code>, which only tags <code>v*</code> may use:</p>
 <div class="table-responsive"><table class="table">
 <thead>
