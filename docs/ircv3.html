@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>IRCv3 support | StarChat documentation</title>
-    <meta name="description" content="StarChat requests these capabilities when the server offers them and falls back to plain IRC otherwise. It is developed against Ergo, which supports all of...">
+    <title>IRCv3 client: supported capabilities | StarChat documentation</title>
+    <meta name="description" content="StarChat is an open source IRCv3 client for the web, the desktop and Android. This page lists the IRCv3 capabilities and client tags it supports.">
     <link rel="canonical" href="https://getstarchat.net/docs/ircv3.html">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StarChat">
-    <meta property="og:title" content="IRCv3 support | StarChat documentation">
-    <meta property="og:description" content="StarChat requests these capabilities when the server offers them and falls back to plain IRC otherwise. It is developed against Ergo, which supports all of...">
+    <meta property="og:title" content="IRCv3 client: supported capabilities | StarChat documentation">
+    <meta property="og:description" content="StarChat is an open source IRCv3 client for the web, the desktop and Android. This page lists the IRCv3 capabilities and client tags it supports.">
     <meta property="og:url" content="https://getstarchat.net/docs/ircv3.html">
     <meta property="og:image" content="https://getstarchat.net/img/og.png">
     <meta property="og:image:width" content="1200">
@@ -58,8 +58,9 @@
             </nav>
         </aside>
         <main class="col-lg-9 doc">
-<h1 id="ircv3-support">IRCv3 support</h1>
-<p>StarChat requests these capabilities when the server offers them and falls back to plain IRC otherwise. It is developed against <a href="https://ergo.chat">Ergo</a>, which supports all of them.</p>
+<h1 id="ircv3-client-supported-capabilities">IRCv3 client: supported capabilities</h1>
+<p>StarChat is an open source IRCv3 client for the web, the desktop and Android. This page lists the IRCv3 capabilities and client tags it supports.</p>
+<p>StarChat requests these capabilities when the server offers them and falls back to plain IRC otherwise. It is developed against <a href="https://ergo.chat">Ergo</a>.</p>
 <h2 id="capabilities">Capabilities</h2>
 <div class="table-responsive"><table class="table">
 <thead>
@@ -87,6 +88,38 @@
 <tr>
 <td><code>account-tag</code></td>
 <td>The sender&#39;s account, so a nick alone is never trusted.</td>
+</tr>
+<tr>
+<td><code>extended-join</code></td>
+<td>The account of others as soon as they join.</td>
+</tr>
+<tr>
+<td><code>account-notify</code></td>
+<td>Others logging in or out while they share a channel with you.</td>
+</tr>
+<tr>
+<td><code>setname</code></td>
+<td>Changed real names. Your own can be set with <code>/setname</code>.</td>
+</tr>
+<tr>
+<td><code>multi-prefix</code></td>
+<td>All prefixes of a user, so someone with op and voice keeps the voice when the op is taken away.</td>
+</tr>
+<tr>
+<td><code>chghost</code></td>
+<td>No quit and join lines when only the host of a user changes.</td>
+</tr>
+<tr>
+<td><code>invite-notify</code></td>
+<td>A line in the channel when someone else is invited. Who gets it depends on the server, Ergo sends it to halfops and above.</td>
+</tr>
+<tr>
+<td><code>extended-monitor</code></td>
+<td>Away state of friends who share no channel with you.</td>
+</tr>
+<tr>
+<td><code>cap-notify</code></td>
+<td>Capabilities the server adds or removes while you are connected. A <code>sasl</code> that appears later is only used on the next connect.</td>
 </tr>
 <tr>
 <td><code>batch</code></td>
@@ -123,6 +156,35 @@
 <tr>
 <td><code>draft/webpush</code>, <code>soju.im/webpush</code></td>
 <td>Push while no client is connected. Browsers need <a href="options.html#push-notifications"><code>pushWorker</code></a>, apps the network feature <code>push</code>.</td>
+</tr>
+</tbody></table></div>
+<p>These need no capability:</p>
+<div class="table-responsive"><table class="table">
+<thead>
+<tr>
+<th>Feature</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WHOX</td>
+<td>The accounts of everyone in a channel.</td>
+</tr>
+<tr>
+<td><code>MONITOR</code></td>
+<td>Online state of friends.</td>
+</tr>
+<tr>
+<td>Bot mode (<code>BOT</code>)</td>
+<td>The bot badge next to a name.</td>
+</tr>
+<tr>
+<td>Network icon (<code>draft/ICON</code>)</td>
+<td>The icon on the server window button.</td>
+</tr>
+<tr>
+<td>Standard replies (<code>FAIL</code>, <code>WARN</code>, <code>NOTE</code>)</td>
+<td>Shown in the server window.</td>
 </tr>
 </tbody></table></div>
 <p>Some ircds limit how often a client may set its own metadata (e.g. Ergo default 10 times in 2 minutes, shared by all sessions of an account), and every SET counts, also one that changes nothing. After connecting StarChat therefore asks for all its own keys in one <code>METADATA &lt;nick&gt; GET</code> (not limited) and only sets the keys whose local value differs from the server&#39;s: avatar, status, now playing and the voice marker are set or removed, for display name, pronouns and colour the server&#39;s value wins (see below). A key without an answer after 10 seconds is set as before. A value that is the same as on the server or already on its way is not sent again. StarChat sends a refused own value again after the time the server names in <code>FAIL METADATA RATE_LIMITED</code> (or the older numeric <code>775</code>), up to three times per key, with the value current then.</p>
